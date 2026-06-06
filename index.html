@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bishnu Prasad Pandey — UI/UX Designer Portfolio</title>
+  <meta name="description" content="Portfolio of Bishnu Prasad Pandey, a professional UI/UX Designer based in Kathmandu, Nepal. Crafting intuitive digital experiences.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor" id="custom-cursor"></div>
+  <div class="custom-cursor-dot" id="custom-cursor-dot"></div>
+
+  <!-- Ambient Background Lights -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="ambient-glow glow-3"></div>
+
+  <!-- Navigation -->
+  <nav class="glass-nav">
+    <div class="nav-container">
+      <a href="#" class="logo-group">
+        <div class="logo-icon">B</div>
+        <span class="logo-text">Bishnu.</span>
+      </a>
+      
+      <div class="nav-links">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Work</a>
+        <a href="#playground" class="nav-link">UX Lab</a>
+        <a href="#contact" class="nav-link btn-secondary-nav">Let's Talk</a>
+      </div>
+
+      <div class="nav-controls">
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
+          <i data-lucide="moon" class="icon-dark"></i>
+          <i data-lucide="sun" class="icon-light"></i>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#skills" class="mobile-link">Skills</a>
+      <a href="#projects" class="mobile-link">Work</a>
+      <a href="#playground" class="mobile-link">UX Lab</a>
+      <a href="#contact" class="mobile-link">Let's Talk</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="status-tag">
+          <span class="status-dot"></span>
+          <span>Available for Freelance & Projects</span>
+        </div>
+        <h1 class="hero-title">
+          Crafting <span class="italic-serif">meaningful</span> digital interfaces with a human touch.
+        </h1>
+        <p class="hero-subtitle">
+          Hello, I'm <strong class="highlight-text">Bishnu Prasad Pandey</strong>, a UI/UX designer blending aesthetic structure with seamless functionality. Based in Kathmandu, Nepal.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary">
+            <span>View My Work</span>
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+          <a href="#contact" class="btn-secondary">
+            <span>Get in Touch</span>
+          </a>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <div class="profile-card">
+          <div class="profile-img-container">
+            <img src="assets/avatar.jpg" alt="Bishnu Prasad Pandey" class="profile-img">
+            <div class="profile-glow"></div>
+          </div>
+          <div class="profile-meta">
+            <div class="profile-title">Bishnu Prasad Pandey</div>
+            <div class="profile-role">UI/UX & Experience Designer</div>
+            <div class="profile-location">
+              <i data-lucide="map-pin"></i>
+              <span>Kathmandu, NP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Grid / About Section -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">About Me</span>
+        <h2 class="section-title">The Mind Behind the Designs</h2>
+      </div>
+
+      <div class="bento-grid">
+        <!-- Card 1: Overview -->
+        <div class="bento-card bento-col-2 bento-row-2 card-about">
+          <div class="card-glow"></div>
+          <div class="card-content">
+            <i data-lucide="user" class="card-icon"></i>
+            <h3>Biography</h3>
+            <p class="biography-text">
+              I am a 20-year-old digital product designer currently residing in Bhotebahal, Kathmandu. My design philosophy centers on extreme user-centricity, clean alignments, and warm, tactile digital structures. I believe a screen should feel as inviting as a physical page.
+            </p>
+            <p class="biography-text">
+              With a background in computer science, I bridge the gap between technical constraints and artistic freedom, ensuring every design is both feasible and visually stunning.
+            </p>
+            <div class="about-quick-stats">
+              <div class="stat-item">
+                <span class="stat-number">20</span>
+                <span class="stat-label">Years Old</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">BSc.IT</span>
+                <span class="stat-label">Techspire College</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">User Centered</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Education -->
+        <div class="bento-card card-education">
+          <div class="card-glow"></div>
+          <div class="card-content">
+            <i data-lucide="graduation-cap" class="card-icon"></i>
+            <h3>Education</h3>
+            <div class="edu-timeline">
+              <div class="edu-item">
+                <div class="edu-year">Present</div>
+                <div class="edu-degree">BSc. IT (Bachelors Degree)</div>
+                <div class="edu-school">Techspire College</div>
+                <div class="edu-loc">Baneswor, Kathmandu</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Design Philosophy -->
+        <div class="bento-card card-philosophy">
+          <div class="card-glow"></div>
+          <div class="card-content">
+            <i data-lucide="sparkles" class="card-icon"></i>
+            <h3>UX Philosophy</h3>
+            <div class="philosophy-slider" id="philosophy-slider">
+              <div class="philosophy-slide active" data-index="0">
+                <h4>01. Empathy First</h4>
+                <p>Understanding user pain points and motivations before drawing a single wireframe.</p>
+              </div>
+              <div class="philosophy-slide" data-index="1">
+                <h4>02. Aesthetic Order</h4>
+                <p>Using grids, white space, and balanced hierarchy to guide focus naturally.</p>
+              </div>
+              <div class="philosophy-slide" data-index="2">
+                <h4>03. Micro-delights</h4>
+                <p>Enhancing experience with subtle interactions and responsiveness.</p>
+              </div>
+              <div class="philosophy-dots">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Location -->
+        <div class="bento-card bento-col-2 card-location">
+          <div class="card-glow"></div>
+          <div class="card-content location-content">
+            <div class="location-text">
+              <i data-lucide="navigation" class="card-icon animate-pulse"></i>
+              <h3>Based In</h3>
+              <p class="loc-name">Bhotebahal, Kathmandu, Nepal</p>
+              <p class="loc-desc">Available for remote work worldwide and local projects in the Kathmandu Valley.</p>
+            </div>
+            <div class="mini-map-placeholder">
+              <div class="map-glow"></div>
+              <div class="map-marker">
+                <span class="ping"></span>
+                <span class="dot"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="skills-section" id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Expertise</span>
+        <h2 class="section-title">My Design Toolbelt</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skills-category-card">
+          <h3>Core Specialties</h3>
+          <div class="skills-list">
+            <div class="skill-pill" data-desc="Translating requirements into low and high-fidelity layouts.">
+              <span>UI/UX Designing</span>
+              <i data-lucide="check-circle-2"></i>
+            </div>
+            <div class="skill-pill" data-desc="Mapping user flows, task analysis, and defining architecture.">
+              <span>User Experience Design</span>
+              <i data-lucide="check-circle-2"></i>
+            </div>
+            <div class="skill-pill" data-desc="Formulating design tokens, reusable components, and documentation.">
+              <span>Design Systems</span>
+              <i data-lucide="check-circle-2"></i>
+            </div>
+            <div class="skill-pill" data-desc="Developing interactive prototypes to test usability assumptions.">
+              <span>Interactive Prototyping</span>
+              <i data-lucide="check-circle-2"></i>
+            </div>
+            <div class="skill-pill" data-desc="Gathering feedback through usability tests and user interviews.">
+              <span>User Research & Testing</span>
+              <i data-lucide="check-circle-2"></i>
+            </div>
+            <div class="skill-pill" data-desc="Designing micro-interactions and transitions for fluid feel.">
+              <span>Interaction Design</span>
+              <i data-lucide="check-circle-2"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-detail-panel" id="skills-detail-panel">
+          <div class="panel-placeholder">
+            <i data-lucide="mouse-pointer-click" class="panel-icon"></i>
+            <p>Hover over or click a skill to see details & methodologies.</p>
+          </div>
+          <div class="panel-content hidden" id="panel-content">
+            <h4 id="panel-title">Skill Title</h4>
+            <p id="panel-desc">Detailed explanation of the skill and how I apply it to client projects.</p>
+            <div class="skill-level-container">
+              <span class="level-label">Proficiency</span>
+              <div class="level-bar-bg">
+                <div class="level-bar-fill" id="panel-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tools-showcase">
+        <h4>Tools I Master</h4>
+        <div class="tools-flex">
+          <div class="tool-item"><i data-lucide="figma"></i><span>Figma</span></div>
+          <div class="tool-item"><i data-lucide="chrome"></i><span>Webflow</span></div>
+          <div class="tool-item"><i data-lucide="framer"></i><span>Framer</span></div>
+          <div class="tool-item"><i data-lucide="layers"></i><span>Photoshop</span></div>
+          <div class="tool-item"><i data-lucide="code"></i><span>HTML/CSS/JS</span></div>
+          <div class="tool-item"><i data-lucide="github"></i><span>Git & GitHub</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="projects-section" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Case Studies</span>
+        <h2 class="section-title">Selected Projects</h2>
+      </div>
+
+      <div class="projects-list">
+        <!-- Project 1: Mobile App -->
+        <div class="project-card">
+          <div class="project-img-wrapper">
+            <img src="assets/project_mobile.png" alt="Yatri Ride Sharing App Case Study" class="project-img">
+            <div class="project-overlay">
+              <a href="#" class="btn-view-project" data-project="yatri">
+                <span>View Full Case Study</span>
+                <i data-lucide="eye"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="p-tag">Mobile App</span>
+              <span class="p-tag">Transit UX</span>
+              <span class="p-tag">Figma</span>
+            </div>
+            <h3 class="project-name">Yatri — Redefining Kathmandu Transit</h3>
+            <p class="project-summary">
+              A comprehensive UI/UX overhaul of a ride-sharing and public transit application tailored for the complex road network of Kathmandu. Solves route optimization, real-time tracking, and multi-modal transit coordination.
+            </p>
+            <a href="#" class="project-link" data-project="yatri">
+              <span>Read Case Study</span>
+              <i data-lucide="chevron-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 2: Web Design (Beautiful Vector/Mockup inside HTML) -->
+        <div class="project-card project-reverse">
+          <div class="project-img-wrapper web-mockup-wrapper">
+            <!-- Web App UI Vector Mockup built in HTML/CSS -->
+            <div class="custom-web-mockup">
+              <div class="mockup-header">
+                <div class="mockup-dots"><span></span><span></span><span></span></div>
+                <div class="mockup-url">mithila-art.np</div>
+              </div>
+              <div class="mockup-body">
+                <aside class="mockup-sidebar">
+                  <div class="sidebar-logo">M.</div>
+                  <div class="sidebar-menu">
+                    <span class="active"></span><span></span><span></span><span></span>
+                  </div>
+                </aside>
+                <main class="mockup-main">
+                  <div class="mockup-nav">
+                    <div class="mockup-title-bar">Mithila Art Showcase</div>
+                    <div class="mockup-user"></div>
+                  </div>
+                  <div class="mockup-grid">
+                    <div class="mockup-hero-card">
+                      <div class="mockup-line-large"></div>
+                      <div class="mockup-line-medium"></div>
+                    </div>
+                    <div class="mockup-card-item">
+                      <div class="mockup-img-placeholder">
+                        <!-- Modern abstract SVG pattern -->
+                        <svg viewBox="0 0 100 100" class="abstract-pattern">
+                          <circle cx="50" cy="50" r="40" fill="none" stroke="var(--accent-cream)" stroke-width="2" stroke-dasharray="5 5"/>
+                          <path d="M30 50 Q50 20 70 50 T110 50" fill="none" stroke="var(--accent-cream)" stroke-width="1.5"/>
+                        </svg>
+                      </div>
+                      <div class="mockup-line-short"></div>
+                    </div>
+                    <div class="mockup-card-item">
+                      <div class="mockup-img-placeholder">
+                        <svg viewBox="0 0 100 100" class="abstract-pattern">
+                          <rect x="25" y="25" width="50" height="50" rx="10" fill="none" stroke="var(--accent-cream)" stroke-width="2"/>
+                          <line x1="25" y1="25" x2="75" y2="75" stroke="var(--accent-cream)" stroke-width="1.5"/>
+                        </svg>
+                      </div>
+                      <div class="mockup-line-short"></div>
+                    </div>
+                  </div>
+                </main>
+              </div>
+            </div>
+            <div class="project-overlay">
+              <a href="#" class="btn-view-project" data-project="mithila">
+                <span>View Full Case Study</span>
+                <i data-lucide="eye"></i>
+              </a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tags">
+              <span class="p-tag">E-Commerce Web</span>
+              <span class="p-tag">Cultural Heritage</span>
+              <span class="p-tag">Interaction Design</span>
+            </div>
+            <h3 class="project-name">Mithila Craft — Digital Heritage Store</h3>
+            <p class="project-summary">
+              An immersive desktop e-commerce platform showcasing and selling traditional Mithila art from Nepal. Designed to preserve cultural heritage through modern, minimalist cataloging and rich visual storytelling.
+            </p>
+            <a href="#" class="project-link" data-project="mithila">
+              <span>Read Case Study</span>
+              <i data-lucide="chevron-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive UX Lab (Playground) -->
+  <section class="playground-section" id="playground">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Interactive</span>
+        <h2 class="section-title">The UX Design Lab</h2>
+        <p class="section-description">Play with the parameters below to see how minor details change the emotional tone and accessibility of a digital interface.</p>
+      </div>
+
+      <div class="playground-grid">
+        <div class="playground-controls-card">
+          <h3>Interface Controls</h3>
+          
+          <div class="control-group">
+            <label for="control-radius">Border Roundness (<span id="val-radius">12px</span>)</label>
+            <input type="range" id="control-radius" min="0" max="32" value="12">
+          </div>
+
+          <div class="control-group">
+            <label for="control-spacing">Padding & Spacing (<span id="val-spacing">20px</span>)</label>
+            <input type="range" id="control-spacing" min="10" max="40" value="20">
+          </div>
+
+          <div class="control-group">
+            <label for="control-contrast">Background Accent Tint (<span id="val-contrast">10%</span>)</label>
+            <input type="range" id="control-contrast" min="5" max="30" value="10">
+          </div>
+
+          <div class="control-group">
+            <label>Typography Set</label>
+            <div class="toggle-buttons">
+              <button class="toggle-btn active" data-font="modern">Modern Sans</button>
+              <button class="toggle-btn" data-font="elegant">Elegant Serif</button>
+            </div>
+          </div>
+          
+          <button class="btn-reset-lab" id="reset-lab">Reset to Default</button>
+        </div>
+
+        <div class="playground-preview-card">
+          <span class="preview-label">Live Preview Window</span>
+          
+          <div class="demo-card-preview" id="demo-card">
+            <div class="demo-badge">Product UX</div>
+            <h4>Sustainable Organic Delivery App</h4>
+            <p>Evaluating navigation flow patterns to reduce checkout friction by 25% using micro-gestures.</p>
+            <div class="demo-author">
+              <div class="demo-avatar">BP</div>
+              <div class="demo-author-text">
+                <span class="demo-name">Bishnu Prasad</span>
+                <span class="demo-date">Project Lead</span>
+              </div>
+            </div>
+            <button class="demo-action-btn">
+              <span>Execute Action</span>
+              <i data-lucide="chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Connect / Contact Section -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div class="contact-info-side">
+          <span class="section-tag">Let's Connect</span>
+          <h2>Have an idea? Let's bring it to life.</h2>
+          <p class="contact-intro">Whether you have a full-fledged product concept or just a spark of an idea, let's collaborate to build something stunning and accessible.</p>
+          
+          <div class="contact-channels">
+            <div class="channel-item">
+              <div class="channel-icon-bg"><i data-lucide="mail"></i></div>
+              <div class="channel-details">
+                <span class="channel-label">Email Me Directly</span>
+                <a href="mailto:ammay634@gmail.com" class="channel-link">ammay634@gmail.com</a>
+              </div>
+            </div>
+
+            <div class="channel-item">
+              <div class="channel-icon-bg"><i data-lucide="map-pin"></i></div>
+              <div class="channel-details">
+                <span class="channel-label">Current Location</span>
+                <span class="channel-value">Bhotebahal, Kathmandu, Nepal</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links-row">
+            <a href="https://github.com" target="_blank" class="social-icon-btn"><i data-lucide="github"></i></a>
+            <a href="https://linkedin.com" target="_blank" class="social-icon-btn"><i data-lucide="linkedin"></i></a>
+            <a href="https://dribbble.com" target="_blank" class="social-icon-btn"><i data-lucide="dribbble"></i></a>
+            <a href="https://figma.com" target="_blank" class="social-icon-btn"><i data-lucide="figma"></i></a>
+          </div>
+        </div>
+
+        <div class="contact-form-side">
+          <form id="portfolio-contact-form" class="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="user-name">Your Name</label>
+                <input type="text" id="user-name" required placeholder="e.g. John Doe">
+              </div>
+              <div class="form-group">
+                <label for="user-email">Your Email</label>
+                <input type="email" id="user-email" required placeholder="e.g. john@example.com">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="project-type">Project Scope</label>
+              <select id="project-type">
+                <option value="uiux">UI/UX Design Project</option>
+                <option value="redesign">Website Redesign</option>
+                <option value="consultancy">UX Consultancy</option>
+                <option value="other">Something Else</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">Project Description</label>
+              <textarea id="message" rows="5" required placeholder="Tell me a bit about your goals, timelines, and ideas..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">
+              <span>Send Message</span>
+              <i data-lucide="send"></i>
+            </button>
+            <div class="form-feedback" id="form-feedback"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Details Modal (UX Case Studies details dynamically loaded) -->
+  <div class="project-modal" id="project-modal">
+    <div class="modal-overlay" id="modal-overlay"></div>
+    <div class="modal-wrapper">
+      <button class="modal-close-btn" id="modal-close-btn">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="modal-scroll-container" id="modal-content-area">
+        <!-- Content will be injected by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="portfolio-footer">
+    <div class="container footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo-group">
+            <div class="logo-icon">B</div>
+            <span class="logo-text">Bishnu.</span>
+          </div>
+          <p>Designing interfaces that resonate and perform.</p>
+        </div>
+        <div class="footer-meta-stats">
+          <div class="time-widget">
+            <i data-lucide="clock"></i>
+            <span id="kathmandu-time">Kathmandu: 00:00:00 AM</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p class="copyright">&copy; <span id="current-year">2026</span> Bishnu Prasad Pandey. Crafted with care.</p>
+        <p class="built-tech">Designed for Vercel deployment.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
