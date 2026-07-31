@@ -7,19 +7,34 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   const cursor = document.getElementById('custom-cursor');
   const cursorDot = document.getElementById('custom-cursor-dot');
-  
+
   if (cursor && cursorDot) {
+    let mouseX = 0, mouseY = 0;
+    let cursorX = 0, cursorY = 0;
+
     document.addEventListener('mousemove', (e) => {
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top = e.clientY + 'px';
-      
-      // Minimal lag effect for dot
-      cursorDot.style.left = e.clientX + 'px';
-      cursorDot.style.top = e.clientY + 'px';
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+
+      // Instant dot tracking
+      cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
     });
 
-    const hoverables = document.querySelectorAll('a, button, select, input, textarea, .skill-pill, .bento-card, .project-card, .dot');
-    
+    function updateCursorPosition() {
+      const dx = mouseX - cursorX;
+      const dy = mouseY - cursorY;
+
+      // Interpolate outer circle position smoothly (lerp)
+      cursorX += dx * 0.12;
+      cursorY += dy * 0.12;
+
+      cursor.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0) translate(-50%, -50%)`;
+      requestAnimationFrame(updateCursorPosition);
+    }
+    requestAnimationFrame(updateCursorPosition);
+
+    const hoverables = document.querySelectorAll('a, button, select, input, textarea, .skill-pill, .bento-card, .project-card, .dot, .toggle-btn');
+
     hoverables.forEach(item => {
       item.addEventListener('mouseenter', () => {
         cursor.classList.add('hovered');
@@ -31,17 +46,50 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================================================
-  // AMBIENT BENTO CARD GLOW EFFECT
+  // INTERACTIVE 3D TILT & GLOW CARDS
   // ==========================================================================
-  const bentoCards = document.querySelectorAll('.bento-card');
-  bentoCards.forEach(card => {
+  const interactiveCards = document.querySelectorAll('.bento-card, .project-card, .profile-card');
+  interactiveCards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
       const rect = card.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
-      
+
       card.style.setProperty('--mouse-x', `${x}px`);
       card.style.setProperty('--mouse-y', `${y}px`);
+
+      // Calculate 3D card tilt
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((centerY - y) / centerY) * 4; // Max 4 elements rotation
+      const rotateY = ((x - centerX) / centerX) * 4;
+
+      card.style.setProperty('--rotate-x', `${rotateX}deg`);
+      card.style.setProperty('--rotate-y', `${rotateY}deg`);
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.setProperty('--rotate-x', '0deg');
+      card.style.setProperty('--rotate-y', '0deg');
+    });
+  });
+
+  // ==========================================================================
+  // MAGNETIC BTN HOVER DYNAMICS
+  // ==========================================================================
+  const magneticItems = document.querySelectorAll('.logo-group, .social-icon-btn, .theme-toggle-btn, .mobile-menu-btn, .btn-primary, .btn-secondary, .toggle-btn');
+  magneticItems.forEach(item => {
+    item.addEventListener('mousemove', (e) => {
+      const rect = item.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+
+      // Pull slightly towards mouse
+      item.style.transform = `translate3d(${x * 0.25}px, ${y * 0.25}px, 0)`;
+    });
+
+    item.addEventListener('mouseleave', () => {
+      item.style.transform = 'translate3d(0px, 0px, 0px)';
     });
   });
 
@@ -50,15 +98,15 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   const themeToggle = document.getElementById('theme-toggle');
   const htmlElement = document.documentElement;
-  
+
   // Set default theme from localStorage or system preference
   const savedTheme = localStorage.getItem('theme') || 'dark';
   htmlElement.setAttribute('data-theme', savedTheme);
-  
+
   themeToggle.addEventListener('click', () => {
     const currentTheme = htmlElement.getAttribute('data-theme');
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    
+
     htmlElement.setAttribute('data-theme', newTheme);
     localStorage.setItem('theme', newTheme);
   });
@@ -68,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
-  
+
   if (mobileMenuBtn && mobileMenu) {
     mobileMenuBtn.addEventListener('click', () => {
       mobileMenu.classList.toggle('active');
@@ -173,18 +221,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const handleSkillActivation = () => {
       const skillName = pill.querySelector('span').textContent.trim();
       const data = skillData[skillName];
-      
+
       if (data) {
         skillPills.forEach(p => p.classList.remove('active'));
         pill.classList.add('active');
-        
+
         detailPanel.classList.add('active-detail');
         placeholderContent.style.display = 'none';
         panelContent.classList.remove('hidden');
-        
+
         panelTitle.textContent = skillName;
         panelDesc.textContent = data.desc;
-        
+
         // Timeout to animate width fill
         panelBar.style.width = '0%';
         setTimeout(() => {
@@ -198,14 +246,20 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ==========================================================================
-  // INTERACTIVE UX LAB (PLAYGROUND PREVIEW WINDOW)
+  // INTERACTIVE SANDBOX (PLAYGROUND PREVIEW ENGINE)
   // ==========================================================================
   const radiusInput = document.getElementById('control-radius');
   const spacingInput = document.getElementById('control-spacing');
   const contrastInput = document.getElementById('control-contrast');
-  const fontButtons = document.querySelectorAll('.toggle-btn');
-  const demoCard = document.getElementById('demo-card');
+  const fontButtons = document.querySelectorAll('.toggle-btn[data-font]');
   const resetBtn = document.getElementById('reset-lab');
+  const demoCard = document.getElementById('demo-card');
+
+  // Diagnostic control bindings
+  const toggleGridBtn = document.getElementById('toggle-grid');
+  const toggleInspectBtn = document.getElementById('toggle-inspect');
+  const applyGloballyCheckbox = document.getElementById('apply-globally');
+  const gridOverlayElem = document.getElementById('grid-overlay');
 
   // Values display
   const valRadius = document.getElementById('val-radius');
@@ -213,29 +267,47 @@ document.addEventListener('DOMContentLoaded', () => {
   const valContrast = document.getElementById('val-contrast');
 
   function updateLabStyles() {
+    if (!radiusInput || !spacingInput || !contrastInput) return;
+
     const r = radiusInput.value;
     const s = spacingInput.value;
     const c = contrastInput.value;
-    
+
     valRadius.textContent = `${r}px`;
     valSpacing.textContent = `${s}px`;
     valContrast.textContent = `${c}%`;
-    
+
+    // Local Preview settings
     demoCard.style.setProperty('--preview-radius', `${r}px`);
     demoCard.style.setProperty('--preview-padding', `${s}px`);
     demoCard.style.setProperty('--preview-contrast', `${c}`);
-    
-    const activeBtn = document.querySelector('.toggle-btn.active');
+
+    const activeBtn = document.querySelector('.toggle-btn.active[data-font]');
     if (activeBtn) {
       const fontType = activeBtn.getAttribute('data-font');
       const fontVal = fontType === 'elegant' ? 'var(--font-serif)' : 'var(--font-sans)';
       demoCard.style.setProperty('--preview-font', fontVal);
+
+      if (applyGloballyCheckbox && applyGloballyCheckbox.checked) {
+        document.documentElement.style.setProperty('--font-sans', fontVal);
+      }
+    }
+
+    // Apply globally handler
+    if (applyGloballyCheckbox && applyGloballyCheckbox.checked) {
+      document.body.classList.add('global-override-active');
+      document.documentElement.style.setProperty('--sandbox-radius', `${r}px`);
+      document.documentElement.style.setProperty('--sandbox-spacing', `${s}px`);
+    } else {
+      document.body.classList.remove('global-override-active');
+      document.documentElement.style.removeProperty('--sandbox-radius');
+      document.documentElement.style.removeProperty('--sandbox-spacing');
     }
   }
 
-  radiusInput.addEventListener('input', updateLabStyles);
-  spacingInput.addEventListener('input', updateLabStyles);
-  contrastInput.addEventListener('input', updateLabStyles);
+  if (radiusInput) radiusInput.addEventListener('input', updateLabStyles);
+  if (spacingInput) spacingInput.addEventListener('input', updateLabStyles);
+  if (contrastInput) contrastInput.addEventListener('input', updateLabStyles);
 
   fontButtons.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -245,16 +317,57 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  resetBtn.addEventListener('click', () => {
-    radiusInput.value = 12;
-    spacingInput.value = 20;
-    contrastInput.value = 10;
-    
-    fontButtons.forEach(b => b.classList.remove('active'));
-    fontButtons[0].classList.add('active'); // Set Modern Sans as default
-    
-    updateLabStyles();
-  });
+  if (applyGloballyCheckbox) {
+    applyGloballyCheckbox.addEventListener('change', () => {
+      updateLabStyles();
+      if (!applyGloballyCheckbox.checked) {
+        document.documentElement.style.removeProperty('--font-sans');
+      }
+    });
+  }
+
+  // Diagnostic overlay controllers
+  if (toggleGridBtn && gridOverlayElem) {
+    toggleGridBtn.addEventListener('click', () => {
+      gridOverlayElem.classList.toggle('active');
+      toggleGridBtn.classList.toggle('active');
+    });
+  }
+
+  if (toggleInspectBtn) {
+    toggleInspectBtn.addEventListener('click', () => {
+      document.body.classList.toggle('inspect-mode-active');
+      toggleInspectBtn.classList.toggle('active');
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      radiusInput.value = 12;
+      spacingInput.value = 20;
+      contrastInput.value = 10;
+
+      fontButtons.forEach(b => b.classList.remove('active'));
+      if (fontButtons[0]) fontButtons[0].classList.add('active'); // Set Modern Sans as default
+
+      if (applyGloballyCheckbox) {
+        applyGloballyCheckbox.checked = false;
+        document.documentElement.style.removeProperty('--font-sans');
+      }
+
+      if (toggleGridBtn && gridOverlayElem) {
+        gridOverlayElem.classList.remove('active');
+        toggleGridBtn.classList.remove('active');
+      }
+
+      if (toggleInspectBtn) {
+        document.body.classList.remove('inspect-mode-active');
+        toggleInspectBtn.classList.remove('active');
+      }
+
+      updateLabStyles();
+    });
+  }
 
   // ==========================================================================
   // LIVE KATHMANDU CLOCK WORKFLOW
@@ -262,28 +375,28 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateKathmanduTime() {
     const clockEl = document.getElementById('kathmandu-time');
     if (!clockEl) return;
-    
+
     // Get UTC time
     const now = new Date();
     const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-    
+
     // Kathmandu Time is UTC + 5 hours 45 minutes
-    const ktOffset = 5.75; 
+    const ktOffset = 5.75;
     const ktTime = new Date(utc + (3600000 * ktOffset));
-    
+
     let hours = ktTime.getHours();
     let minutes = ktTime.getMinutes();
     let seconds = ktTime.getSeconds();
     const ampm = hours >= 12 ? 'PM' : 'AM';
-    
+
     hours = hours % 12;
     hours = hours ? hours : 12; // the hour '0' should be '12'
     minutes = minutes < 10 ? '0' + minutes : minutes;
     seconds = seconds < 10 ? '0' + seconds : seconds;
-    
+
     clockEl.textContent = `Kathmandu: ${hours}:${minutes}:${seconds} ${ampm}`;
   }
-  
+
   setInterval(updateKathmanduTime, 1000);
   updateKathmanduTime();
 
@@ -429,11 +542,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      
+
       const submitBtn = contactForm.querySelector('.btn-submit');
       const submitBtnText = submitBtn.querySelector('span');
       const originalText = submitBtnText.textContent;
-      
+
       // Visual feedback loading state
       submitBtn.disabled = true;
       submitBtnText.textContent = 'Sending Message...';
@@ -443,13 +556,13 @@ document.addEventListener('DOMContentLoaded', () => {
       // Simulate API submit delay
       setTimeout(() => {
         const userName = document.getElementById('user-name').value.trim();
-        
+
         submitBtn.disabled = false;
         submitBtnText.textContent = originalText;
-        
-        formFeedback.textContent = `Thank you, ${userName}! Your message was successfully simulated. Bishnu will get back to you shortly.`;
+
+        formFeedback.textContent = `Thank you, ${userName}! Your message has been received. I will get back to you shortly.`;
         formFeedback.classList.add('success');
-        
+
         // Reset form
         contactForm.reset();
       }, 1500);

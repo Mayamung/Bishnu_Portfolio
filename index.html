@@ -1,22 +1,27 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bishnu Prasad Pandey — UI/UX Designer Portfolio</title>
-  <meta name="description" content="Portfolio of Bishnu Prasad Pandey, a professional UI/UX Designer based in Kathmandu, Nepal. Crafting intuitive digital experiences.">
-  
+  <meta name="description"
+    content="Portfolio of Bishnu Prasad Pandey, a professional UI/UX Designer based in Kathmandu, Nepal. Crafting intuitive digital experiences.">
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  
+
   <!-- Custom CSS -->
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <!-- Custom Cursor -->
@@ -24,23 +29,41 @@
   <div class="custom-cursor-dot" id="custom-cursor-dot"></div>
 
   <!-- Ambient Background Lights -->
+  <!-- Diagnostic 12-Column Spacing Grid -->
+  <div class="grid-overlay" id="grid-overlay">
+    <div class="grid-overlay-container">
+      <div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div>
+      <div class="grid-overlay-col"></div>
+    </div>
+  </div>
+
   <div class="ambient-glow glow-1"></div>
   <div class="ambient-glow glow-2"></div>
   <div class="ambient-glow glow-3"></div>
 
   <!-- Navigation -->
-  <nav class="glass-nav">
+  <nav class="glass-nav" data-inspect-label="nav.glass-nav | h: 80px | backdrop-blur: 15px">
     <div class="nav-container">
       <a href="#" class="logo-group">
         <div class="logo-icon">B</div>
         <span class="logo-text">Bishnu.</span>
       </a>
-      
+
       <div class="nav-links">
         <a href="#about" class="nav-link">About</a>
         <a href="#skills" class="nav-link">Skills</a>
         <a href="#projects" class="nav-link">Work</a>
-        <a href="#playground" class="nav-link">UX Lab</a>
+        <a href="#playground" class="nav-link">Sandbox</a>
         <a href="#contact" class="nav-link btn-secondary-nav">Let's Talk</a>
       </div>
 
@@ -54,22 +77,23 @@
         </button>
       </div>
     </div>
-    
+
     <!-- Mobile Menu -->
     <div class="mobile-menu" id="mobile-menu">
       <a href="#about" class="mobile-link">About</a>
       <a href="#skills" class="mobile-link">Skills</a>
       <a href="#projects" class="mobile-link">Work</a>
-      <a href="#playground" class="mobile-link">UX Lab</a>
+      <a href="#playground" class="mobile-link">Sandbox</a>
       <a href="#contact" class="mobile-link">Let's Talk</a>
     </div>
   </nav>
 
   <!-- Hero Section -->
   <section class="hero-section" id="hero">
-    <div class="container hero-container">
+    <div class="container hero-container"
+      data-inspect-label="div.hero-container | display: grid (1.2fr 0.8fr) | gap: 4rem">
       <div class="hero-content">
-        <div class="status-tag">
+        <div class="status-tag" data-inspect-label="status-tag | r: 20px | border: 1px | color: #52c41a">
           <span class="status-dot"></span>
           <span>Available for Freelance & Projects</span>
         </div>
@@ -77,21 +101,24 @@
           Crafting <span class="italic-serif">meaningful</span> digital interfaces with a human touch.
         </h1>
         <p class="hero-subtitle">
-          Hello, I'm <strong class="highlight-text">Bishnu Prasad Pandey</strong>, a UI/UX designer blending aesthetic structure with seamless functionality. Based in Kathmandu, Nepal.
+          Hello, I'm <strong class="highlight-text">Bishnu Prasad Pandey</strong>, a UI/UX designer blending aesthetic
+          structure with seamless functionality. Based in Kathmandu, Nepal.
         </p>
         <div class="hero-actions">
-          <a href="#projects" class="btn-primary">
+          <a href="#projects" class="btn-primary" data-inspect-label="btn-primary | r: 30px | transition: smooth">
             <span>View My Work</span>
             <i data-lucide="arrow-up-right"></i>
           </a>
-          <a href="#contact" class="btn-secondary">
+          <a href="#contact" class="btn-secondary"
+            data-inspect-label="btn-secondary | border-color: rgba(223,213,198,0.08)">
             <span>Get in Touch</span>
           </a>
         </div>
       </div>
-      
+
       <div class="hero-visual">
-        <div class="profile-card">
+        <div class="profile-card"
+          data-inspect-label="div.profile-card | max-w: 340px | bg: secondary | r: 24px | rotate: 1deg">
           <div class="profile-img-container">
             <img src="assets/avatar.jpg" alt="Bishnu Prasad Pandey" class="profile-img">
             <div class="profile-glow"></div>
@@ -114,21 +141,26 @@
     <div class="container">
       <div class="section-header">
         <span class="section-tag">About Me</span>
-        <h2 class="section-title">The Mind Behind the Designs</h2>
+        <h2 class="section-title">Creative & Engineering</h2>
       </div>
 
       <div class="bento-grid">
         <!-- Card 1: Overview -->
-        <div class="bento-card bento-col-2 bento-row-2 card-about">
+        <div class="bento-card bento-col-2 bento-row-2 card-about"
+          data-inspect-label="bento-card.card-about | col: span 2 | row: span 2 | p: 36px">
           <div class="card-glow"></div>
           <div class="card-content">
             <i data-lucide="user" class="card-icon"></i>
-            <h3>Biography</h3>
+            <h3>Bishnu Prasad Pandey</h3>
             <p class="biography-text">
-              I am a 20-year-old digital product designer currently residing in Bhotebahal, Kathmandu. My design philosophy centers on extreme user-centricity, clean alignments, and warm, tactile digital structures. I believe a screen should feel as inviting as a physical page.
+              I am a digital product designer and computer science student currently based in Bhotebahal, Kathmandu. I
+              believe interfaces are spatial environments: they should have structure, balance, and visual friction that
+              makes them feel tactile and responsive.
             </p>
             <p class="biography-text">
-              With a background in computer science, I bridge the gap between technical constraints and artistic freedom, ensuring every design is both feasible and visually stunning.
+              By blending computer science fundamentals with high-fidelity visual design systems, I bridge the gap
+              between developer constraints and artistic expression, ensuring every layout scales correctly and remains
+              maintainable.
             </p>
             <div class="about-quick-stats">
               <div class="stat-item">
@@ -141,14 +173,15 @@
               </div>
               <div class="stat-item">
                 <span class="stat-number">100%</span>
-                <span class="stat-label">User Centered</span>
+                <span class="stat-label">Pixel Perfect</span>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Card 2: Education -->
-        <div class="bento-card card-education">
+        <div class="bento-card card-education"
+          data-inspect-label="bento-card.card-education | col: span 1 | p: 36px | bg: secondary">
           <div class="card-glow"></div>
           <div class="card-content">
             <i data-lucide="graduation-cap" class="card-icon"></i>
@@ -165,23 +198,25 @@
         </div>
 
         <!-- Card 3: Design Philosophy -->
-        <div class="bento-card card-philosophy">
+        <div class="bento-card card-philosophy" data-inspect-label="bento-card.card-philosophy | col: span 1 | p: 36px">
           <div class="card-glow"></div>
           <div class="card-content">
             <i data-lucide="sparkles" class="card-icon"></i>
-            <h3>UX Philosophy</h3>
+            <h3>Product Principles</h3>
             <div class="philosophy-slider" id="philosophy-slider">
               <div class="philosophy-slide active" data-index="0">
-                <h4>01. Empathy First</h4>
-                <p>Understanding user pain points and motivations before drawing a single wireframe.</p>
+                <h4>01. Tactile Feedback</h4>
+                <p>Digital interactions should feel deliberate, using physical analogies, transitions, and spatial
+                  depth.</p>
               </div>
               <div class="philosophy-slide" data-index="1">
-                <h4>02. Aesthetic Order</h4>
-                <p>Using grids, white space, and balanced hierarchy to guide focus naturally.</p>
+                <h4>02. Systematic Alignment</h4>
+                <p>Designing with absolute rule-based spacing variables and clean grids rather than ad-hoc choices.</p>
               </div>
               <div class="philosophy-slide" data-index="2">
-                <h4>03. Micro-delights</h4>
-                <p>Enhancing experience with subtle interactions and responsiveness.</p>
+                <h4>03. Code-First Feasibility</h4>
+                <p>Crafting design tokens and components in close alignment with web standards, avoiding unbuildable
+                  layouts.</p>
               </div>
               <div class="philosophy-dots">
                 <span class="dot active" data-slide="0"></span>
@@ -193,7 +228,8 @@
         </div>
 
         <!-- Card 4: Location -->
-        <div class="bento-card bento-col-2 card-location">
+        <div class="bento-card bento-col-2 card-location"
+          data-inspect-label="bento-card.card-location | col: span 2 | p: 36px | display: flex">
           <div class="card-glow"></div>
           <div class="card-content location-content">
             <div class="location-text">
@@ -203,6 +239,22 @@
               <p class="loc-desc">Available for remote work worldwide and local projects in the Kathmandu Valley.</p>
             </div>
             <div class="mini-map-placeholder">
+              <svg class="map-svg" viewBox="0 0 400 200"
+                style="position: absolute; top:0; left:0; width:100%; height:100%; opacity:0.35;">
+                <path d="M 20 180 Q 150 140 380 180" stroke="var(--accent-gold)" stroke-width="1.5" fill="none"
+                  opacity="0.6" />
+                <path d="M 50 10 Q 150 60 300 20" stroke="var(--accent-gold)" stroke-width="1.2" fill="none"
+                  opacity="0.4" />
+                <path d="M 120 10 L 120 190" stroke="var(--text-muted)" stroke-width="0.8" fill="none" opacity="0.3" />
+                <path d="M 280 10 L 250 190" stroke="var(--text-muted)" stroke-width="0.8" fill="none" opacity="0.3" />
+                <path d="M 10 90 L 390 90" stroke="var(--accent-gold)" stroke-width="1.2" fill="none" opacity="0.5" />
+                <path d="M 190 20 L 220 180" stroke="var(--accent-gold)" stroke-dasharray="3 3" stroke-width="1.2"
+                  fill="none" opacity="0.7" />
+                <circle cx="200" cy="90" r="30" fill="none" stroke="var(--text-muted)" stroke-width="0.8"
+                  opacity="0.2" />
+                <circle cx="200" cy="90" r="60" fill="none" stroke="var(--text-muted)" stroke-width="0.8" opacity="0.1"
+                  stroke-dasharray="4 4" />
+              </svg>
               <div class="map-glow"></div>
               <div class="map-marker">
                 <span class="ping"></span>
@@ -219,12 +271,13 @@
   <section class="skills-section" id="skills">
     <div class="container">
       <div class="section-header">
-        <span class="section-tag">Expertise</span>
-        <h2 class="section-title">My Design Toolbelt</h2>
+        <span class="section-tag">Capabilities</span>
+        <h2 class="section-title">Technical capabilities & methodologies</h2>
       </div>
 
       <div class="skills-grid">
-        <div class="skills-category-card">
+        <div class="skills-category-card"
+          data-inspect-label="div.skills-category-card | flex-wrap: gap(1.5rem) | p: 36px">
           <h3>Core Specialties</h3>
           <div class="skills-list">
             <div class="skill-pill" data-desc="Translating requirements into low and high-fidelity layouts.">
@@ -254,7 +307,8 @@
           </div>
         </div>
 
-        <div class="skills-detail-panel" id="skills-detail-panel">
+        <div class="skills-detail-panel" id="skills-detail-panel"
+          data-inspect-label="div.skills-detail-panel | border: dashed 1px | transition: width 0.8s rAF">
           <div class="panel-placeholder">
             <i data-lucide="mouse-pointer-click" class="panel-icon"></i>
             <p>Hover over or click a skill to see details & methodologies.</p>
@@ -296,7 +350,7 @@
 
       <div class="projects-list">
         <!-- Project 1: Mobile App -->
-        <div class="project-card">
+        <div class="project-card" data-inspect-label="project-card: yatri | layout: 1.1fr 0.9fr | gap: 4rem">
           <div class="project-img-wrapper">
             <img src="assets/project_mobile.png" alt="Yatri Ride Sharing App Case Study" class="project-img">
             <div class="project-overlay">
@@ -314,7 +368,9 @@
             </div>
             <h3 class="project-name">Yatri — Redefining Kathmandu Transit</h3>
             <p class="project-summary">
-              A comprehensive UI/UX overhaul of a ride-sharing and public transit application tailored for the complex road network of Kathmandu. Solves route optimization, real-time tracking, and multi-modal transit coordination.
+              A comprehensive UI/UX overhaul of a ride-sharing and public transit application tailored for the complex
+              road network of Kathmandu. Solves route optimization, real-time tracking, and multi-modal transit
+              coordination.
             </p>
             <a href="#" class="project-link" data-project="yatri">
               <span>Read Case Study</span>
@@ -324,7 +380,8 @@
         </div>
 
         <!-- Project 2: Web Design (Beautiful Vector/Mockup inside HTML) -->
-        <div class="project-card project-reverse">
+        <div class="project-card project-reverse"
+          data-inspect-label="project-card.project-reverse: mithila | layout: 0.9fr 1.1fr | gap: 4rem">
           <div class="project-img-wrapper web-mockup-wrapper">
             <!-- Web App UI Vector Mockup built in HTML/CSS -->
             <div class="custom-web-mockup">
@@ -353,8 +410,10 @@
                       <div class="mockup-img-placeholder">
                         <!-- Modern abstract SVG pattern -->
                         <svg viewBox="0 0 100 100" class="abstract-pattern">
-                          <circle cx="50" cy="50" r="40" fill="none" stroke="var(--accent-cream)" stroke-width="2" stroke-dasharray="5 5"/>
-                          <path d="M30 50 Q50 20 70 50 T110 50" fill="none" stroke="var(--accent-cream)" stroke-width="1.5"/>
+                          <circle cx="50" cy="50" r="40" fill="none" stroke="var(--accent-cream)" stroke-width="2"
+                            stroke-dasharray="5 5" />
+                          <path d="M30 50 Q50 20 70 50 T110 50" fill="none" stroke="var(--accent-cream)"
+                            stroke-width="1.5" />
                         </svg>
                       </div>
                       <div class="mockup-line-short"></div>
@@ -362,8 +421,9 @@
                     <div class="mockup-card-item">
                       <div class="mockup-img-placeholder">
                         <svg viewBox="0 0 100 100" class="abstract-pattern">
-                          <rect x="25" y="25" width="50" height="50" rx="10" fill="none" stroke="var(--accent-cream)" stroke-width="2"/>
-                          <line x1="25" y1="25" x2="75" y2="75" stroke="var(--accent-cream)" stroke-width="1.5"/>
+                          <rect x="25" y="25" width="50" height="50" rx="10" fill="none" stroke="var(--accent-cream)"
+                            stroke-width="2" />
+                          <line x1="25" y1="25" x2="75" y2="75" stroke="var(--accent-cream)" stroke-width="1.5" />
                         </svg>
                       </div>
                       <div class="mockup-line-short"></div>
@@ -387,7 +447,8 @@
             </div>
             <h3 class="project-name">Mithila Craft — Digital Heritage Store</h3>
             <p class="project-summary">
-              An immersive desktop e-commerce platform showcasing and selling traditional Mithila art from Nepal. Designed to preserve cultural heritage through modern, minimalist cataloging and rich visual storytelling.
+              An immersive desktop e-commerce platform showcasing and selling traditional Mithila art from Nepal.
+              Designed to preserve cultural heritage through modern, minimalist cataloging and rich visual storytelling.
             </p>
             <a href="#" class="project-link" data-project="mithila">
               <span>Read Case Study</span>
@@ -399,19 +460,21 @@
     </div>
   </section>
 
-  <!-- Interactive UX Lab (Playground) -->
+  <!-- Interactive Sandbox -->
   <section class="playground-section" id="playground">
     <div class="container">
       <div class="section-header">
         <span class="section-tag">Interactive</span>
-        <h2 class="section-title">The UX Design Lab</h2>
-        <p class="section-description">Play with the parameters below to see how minor details change the emotional tone and accessibility of a digital interface.</p>
+        <h2 class="section-title">The Design Sandbox</h2>
+        <p class="section-description">Inspect and customize standard UI configuration tokens. Toggle diagnostic grids
+          or inspect paddings to verify visual alignment and spacing rule validation.</p>
       </div>
 
       <div class="playground-grid">
-        <div class="playground-controls-card">
-          <h3>Interface Controls</h3>
-          
+        <div class="playground-controls-card"
+          data-inspect-label="div.playground-controls-card | flex-direction: col | gap: 1.5rem">
+          <h3>Design Tokens</h3>
+
           <div class="control-group">
             <label for="control-radius">Border Roundness (<span id="val-radius">12px</span>)</label>
             <input type="range" id="control-radius" min="0" max="32" value="12">
@@ -434,14 +497,34 @@
               <button class="toggle-btn" data-font="elegant">Elegant Serif</button>
             </div>
           </div>
-          
+
+          <div class="control-group">
+            <label>Diagnostic Overlays</label>
+            <div class="toggle-buttons">
+              <button class="toggle-btn" id="toggle-grid">12-Col Grid</button>
+              <button class="toggle-btn" id="toggle-inspect">Inspect Specs</button>
+            </div>
+          </div>
+
+          <div class="control-group cursor-pointer">
+            <div style="display: flex; align-items: center; gap: 0.6rem; margin-top: 0.25rem;">
+              <input type="checkbox" id="apply-globally"
+                style="width: 16px; height: 16px; accent-color: var(--accent-gold); cursor: pointer;">
+              <label for="apply-globally"
+                style="cursor: pointer; font-size: 0.9rem; font-weight: 400; color: var(--text-secondary); margin: 0; display: inline-block;">Apply
+                tokens system-wide</label>
+            </div>
+          </div>
+
           <button class="btn-reset-lab" id="reset-lab">Reset to Default</button>
         </div>
 
-        <div class="playground-preview-card">
+        <div class="playground-preview-card"
+          data-inspect-label="div.playground-preview-card | layout: flex-col | gap: 1rem">
           <span class="preview-label">Live Preview Window</span>
-          
-          <div class="demo-card-preview" id="demo-card">
+
+          <div class="demo-card-preview" id="demo-card"
+            data-inspect-label="div.demo-card-preview | radius: var(--preview-radius) | padding: var(--preview-padding)">
             <div class="demo-badge">Product UX</div>
             <h4>Sustainable Organic Delivery App</h4>
             <p>Evaluating navigation flow patterns to reduce checkout friction by 25% using micro-gestures.</p>
@@ -465,12 +548,13 @@
   <!-- Connect / Contact Section -->
   <section class="contact-section" id="contact">
     <div class="container">
-      <div class="contact-box">
+      <div class="contact-box" data-inspect-label="div.contact-box | display: grid (1fr 1.1fr) | border-radius: 32px">
         <div class="contact-info-side">
           <span class="section-tag">Let's Connect</span>
           <h2>Have an idea? Let's bring it to life.</h2>
-          <p class="contact-intro">Whether you have a full-fledged product concept or just a spark of an idea, let's collaborate to build something stunning and accessible.</p>
-          
+          <p class="contact-intro">Whether you have a full-fledged product concept or just a spark of an idea, let's
+            collaborate to build something stunning and accessible.</p>
+
           <div class="contact-channels">
             <div class="channel-item">
               <div class="channel-icon-bg"><i data-lucide="mail"></i></div>
@@ -520,7 +604,8 @@
             </div>
             <div class="form-group">
               <label for="message">Project Description</label>
-              <textarea id="message" rows="5" required placeholder="Tell me a bit about your goals, timelines, and ideas..."></textarea>
+              <textarea id="message" rows="5" required
+                placeholder="Tell me a bit about your goals, timelines, and ideas..."></textarea>
             </div>
             <button type="submit" class="btn-submit">
               <span>Send Message</span>
@@ -564,7 +649,7 @@
           </div>
         </div>
       </div>
-      
+
       <div class="footer-bottom">
         <p class="copyright">&copy; <span id="current-year">2026</span> Bishnu Prasad Pandey. Crafted with care.</p>
         <p class="built-tech">Designed for Vercel deployment.</p>
@@ -575,4 +660,5 @@
   <!-- Scripts -->
   <script src="script.js"></script>
 </body>
+
 </html>
